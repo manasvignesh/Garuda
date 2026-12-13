@@ -1,0 +1,13 @@
+# Godot editor caches and temporary files
+/.godot/
+/.import/
+*.tmp
+
+# Local exports and crash reports
+/builds/
+*.log
+
+# Local signing material
+*.keystore
+*.jks
+*.idsig
