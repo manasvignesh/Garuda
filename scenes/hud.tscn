@@ -1,0 +1,461 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="GameHUD" type="CanvasLayer" groups=["pf_entity"]]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="LetterboxTop" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.05, 0.92)
+
+[node name="LetterboxBottom" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.03, 0.02, 0.05, 0.92)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="LeftStats" type="VBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="HealthRow" type="HBoxContainer" parent="SafeMargin/TopBar/LeftStats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MomentumRow" type="HBoxContainer" parent="SafeMargin/TopBar/LeftStats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MomentumBar" type="ProgressBar" parent="SafeMargin/TopBar/LeftStats/MomentumRow"]
+custom_minimum_size = Vector2(154, 11)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="MomentumLabel" type="Label" parent="SafeMargin/TopBar/LeftStats/MomentumRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "MOMENTUM"
+
+[node name="AbilitiesRow" type="HBoxContainer" parent="SafeMargin/TopBar/LeftStats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TempestBadge" type="PanelContainer" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="TempestLabel" type="Label" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow/TempestBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "TEMPEST WINGS [E / X]"
+
+[node name="MomentumBadge" type="PanelContainer" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="MomentumBadgeLabel" type="Label" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow/MomentumBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "MOMENTUM STRIKE [DIVE]"
+
+[node name="WeightBadge" type="PanelContainer" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+
+[node name="WeightBadgeLabel" type="Label" parent="SafeMargin/TopBar/LeftStats/AbilitiesRow/WeightBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "CARRYING SAILOR — HEAVY FLIGHT"
+
+[node name="CenterArea" type="VBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="ObjectivePanel" type="PanelContainer" parent="SafeMargin/TopBar/CenterArea"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="ObjectiveLabel" type="Label" parent="SafeMargin/TopBar/CenterArea/ObjectivePanel"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+mouse_filter = 2
+text = "◆ Retrieve the Sacred Lamp"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BossPanel" type="PanelContainer" parent="SafeMargin/TopBar/CenterArea"]
+visible = false
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="BossVBox" type="VBoxContainer" parent="SafeMargin/TopBar/CenterArea/BossPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BossName" type="Label" parent="SafeMargin/TopBar/CenterArea/BossPanel/BossVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "THE OCEAN COLOSSUS"
+horizontal_alignment = 1
+
+[node name="BossHPBar" type="ProgressBar" parent="SafeMargin/TopBar/CenterArea/BossPanel/BossVBox"]
+custom_minimum_size = Vector2(300, 12)
+layout_mode = 2
+mouse_filter = 2
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="RightButtons" type="HBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SettingsBtn" type="Button" parent="SafeMargin/TopBar/RightButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Settings"
+
+[node name="PauseBtn" type="Button" parent="SafeMargin/TopBar/RightButtons"]
+layout_mode = 2
+focus_mode = 0
+text = "Pause"
+
+[node name="ChapterBannerMargin" type="MarginContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_top = 68
+
+[node name="ChapterBannerBox" type="VBoxContainer" parent="SafeMargin/ChapterBannerMargin"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="ChapterBanner" type="Label" parent="SafeMargin/ChapterBannerMargin/ChapterBannerBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "CHAPTER I"
+horizontal_alignment = 1
+
+[node name="TopRule" type="ColorRect" parent="SafeMargin/ChapterBannerMargin/ChapterBannerBox"]
+custom_minimum_size = Vector2(260, 2)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+color = Color(0.96, 0.78, 0.36, 0.78)
+
+[node name="ChapterSubBanner" type="Label" parent="SafeMargin/ChapterBannerMargin/ChapterBannerBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "THE PROMISE"
+horizontal_alignment = 1
+
+[node name="TitleRevealBox" type="VBoxContainer" parent="SafeMargin"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TitleMain" type="Label" parent="SafeMargin/TitleRevealBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "GARUDA"
+horizontal_alignment = 1
+
+[node name="TitleSub" type="Label" parent="SafeMargin/TitleRevealBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "THE WINGS OF FREEDOM"
+horizontal_alignment = 1
+
+[node name="HintPanel" type="PanelContainer" parent="SafeMargin"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="SafeMargin/HintPanel"]
+custom_minimum_size = Vector2(610, 0)
+layout_mode = 2
+mouse_filter = 2
+text = "Hold Flap to climb • Release to glide • Hold Dive to descend"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="WaypointBadge" type="PanelContainer" parent="."]
+visible = false
+mouse_filter = 2
+
+[node name="WaypointLabel" type="Label" parent="WaypointBadge"]
+layout_mode = 2
+mouse_filter = 2
+text = "▶"
+horizontal_alignment = 1
+
+[node name="DialoguePanel" type="PanelContainer" parent="SafeMargin"]
+visible = false
+custom_minimum_size = Vector2(680, 118)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="DialogueVBox" type="VBoxContainer" parent="SafeMargin/DialoguePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SpeakerLabel" type="Label" parent="SafeMargin/DialoguePanel/DialogueVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "VINATA"
+
+[node name="DialogueText" type="Label" parent="SafeMargin/DialoguePanel/DialogueVBox"]
+custom_minimum_size = Vector2(620, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "The morning wind rises early today, my son."
+autowrap_mode = 3
+
+[node name="ContinueLabel" type="Label" parent="SafeMargin/DialoguePanel/DialogueVBox"]
+layout_mode = 2
+mouse_filter = 2
+text = "Press Space or Click to continue"
+horizontal_alignment = 2
+
+[node name="ModalLayer" type="CanvasLayer" parent="."]
+layer = 20
+
+[node name="PauseOverlay" type="ColorRect" parent="ModalLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.03, 0.07, 0.72)
+
+[node name="Center" type="CenterContainer" parent="ModalLayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ModalLayer/PauseOverlay/Center"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalLayer/PauseOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "PAUSE & SETTINGS"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Resume Flight"
+
+[node name="SoundToggle" type="CheckButton" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Sound"
+
+[node name="EffectsVolume" type="VBoxContainer" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="VolumeLabel" type="Label" parent="ModalLayer/PauseOverlay/Center/Panel/VBox/EffectsVolume"]
+layout_mode = 2
+text = "Effects volume"
+
+[node name="VolumeSlider" type="HSlider" parent="ModalLayer/PauseOverlay/Center/Panel/VBox/EffectsVolume"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+focus_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.72
+tooltip_text = "Adjust sound effects separately from music"
+accessibility_name = "Effects volume"
+
+[node name="EffectsToggle" type="CheckButton" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "Reduce shake and flashes"
+
+[node name="RetryBtn" type="Button" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Retry Checkpoint"
+
+[node name="TitleBtn" type="Button" parent="ModalLayer/PauseOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Return to Title"
+
+[node name="DefeatOverlay" type="ColorRect" parent="ModalLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.02, 0.05, 0.78)
+
+[node name="Center" type="CenterContainer" parent="ModalLayer/DefeatOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ModalLayer/DefeatOverlay/Center"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalLayer/DefeatOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="ModalLayer/DefeatOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "THE TRIAL OVERWHELMED YOU"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="ModalLayer/DefeatOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+text = "Ride the rising winds, climb high, and strike with gathered momentum."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RiseAgainBtn" type="Button" parent="ModalLayer/DefeatOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Rise Again"
+
+[node name="TitleBtn" type="Button" parent="ModalLayer/DefeatOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Return to Title"
+
+[node name="FinaleOverlay" type="ColorRect" parent="ModalLayer"]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.04, 0.09, 0.80)
+
+[node name="Center" type="CenterContainer" parent="ModalLayer/FinaleOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ModalLayer/FinaleOverlay/Center"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ModalLayer/FinaleOverlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="ModalLayer/FinaleOverlay/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "THE PROMISE FULFILLED"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="ModalLayer/FinaleOverlay/Center/Panel/VBox"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Vinata is free. By the river where it all began, she straightens the crimson cloth. Garuda folds his wings and sits beside her."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ReplayChapterBtn" type="Button" parent="ModalLayer/FinaleOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Replay Homecoming"
+
+[node name="PlayAgainBtn" type="Button" parent="ModalLayer/FinaleOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Play Full Journey From Dawn"
+
+[node name="TitleBtn" type="Button" parent="ModalLayer/FinaleOverlay/Center/Panel/VBox"]
+layout_mode = 2
+text = "Return to Title"

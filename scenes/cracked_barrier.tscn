@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/cracked_barrier.gd" id="1_barrier"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cracked_barrier.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="Rect_solid"]
+size = Vector2(96, 300)
+
+[sub_resource type="RectangleShape2D" id="Rect_hit"]
+size = Vector2(138, 320)
+
+[node name="CrackedBarrier" type="StaticBody2D" groups=["pf_entity"]]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1_barrier")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_solid")
+
+[node name="HitArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("Rect_hit")

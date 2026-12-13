@@ -1,0 +1,91 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/garuda.gd" id="1_garuda"]
+[ext_resource type="Texture2D" path="res://assets/sprites/garuda_fly_sheet_6x5.png" id="2_sheet"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 24.0
+height = 76.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurt"]
+radius = 22.0
+height = 70.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_momentum"]
+emission_shape = 1
+emission_sphere_radius = 26.0
+direction = Vector3(-1, 0, 0)
+spread = 28.0
+initial_velocity_min = 60.0
+initial_velocity_max = 140.0
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 6.0
+color = Color(1, 0.85, 0.35, 0.9)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gust"]
+emission_shape = 1
+emission_sphere_radius = 18.0
+direction = Vector3(1, 0, 0)
+spread = 32.0
+initial_velocity_min = 320.0
+initial_velocity_max = 620.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 9.0
+color = Color(0.95, 0.98, 1, 0.85)
+
+[node name="Garuda" type="CharacterBody2D" groups=["pf_entity", "player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_garuda")
+
+[node name="RedCloth" type="Line2D" parent="."]
+z_index = -1
+width = 11.0
+default_color = Color(0.84, 0.14, 0.16, 0.96)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="RedClothTrim" type="Line2D" parent="."]
+z_index = -1
+width = 3.0
+default_color = Color(0.96, 0.78, 0.28, 0.88)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("2_sheet")
+hframes = 6
+vframes = 5
+frame = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 2)
+shape = SubResource("CapsuleShape2D_hurt")
+
+[node name="MomentumAura" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 28
+lifetime = 0.45
+process_material = SubResource("ParticleProcessMaterial_momentum")
+
+[node name="GustParticles" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 36
+lifetime = 0.42
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_gust")

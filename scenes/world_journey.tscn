@@ -1,0 +1,622 @@
+[gd_scene load_steps=34 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_journey.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/water_surface_fx.gd" id="2_water"]
+[ext_resource type="Script" path="res://scripts/atmosphere_fx.gd" id="3_atmo"]
+[ext_resource type="PackedScene" path="res://scenes/garuda.tscn" id="4_garuda"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/wind_updraft.tscn" id="6_updraft"]
+[ext_resource type="PackedScene" path="res://scenes/ocean_colossus.tscn" id="7_colossus"]
+[ext_resource type="PackedScene" path="res://scenes/storm_mist_gate.tscn" id="8_mist"]
+[ext_resource type="PackedScene" path="res://scenes/stone_guardian.tscn" id="9_guardian"]
+[ext_resource type="PackedScene" path="res://scenes/cracked_barrier.tscn" id="10_barrier"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_dawn_sky.png" id="11_dawn_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_dawn_mid.png" id="12_dawn_mid"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_ocean_sky.png" id="13_ocean_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_ocean_storm.png" id="14_ocean_storm"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_mountain_horizon.png" id="15_mountain"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_gorge_sky.png" id="16_gorge_sky"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_gorge_mid.png" id="17_gorge_mid"]
+[ext_resource type="Texture2D" path="res://assets/sprites/home_pavilion.png" id="18_pavilion"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hermitage_shrine.png" id="19_shrine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vinata.png" id="20_vinata"]
+[ext_resource type="Texture2D" path="res://assets/sprites/kadru.png" id="21_kadru"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sage.png" id="22_sage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sacred_lamp.png" id="23_lamp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/amrita_vision.png" id="24_amrita"]
+[ext_resource type="Texture2D" path="res://assets/sprites/vessel.png" id="25_vessel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/cliff_terrace.png" id="26_cliff"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sailor.png" id="27_sailor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/dhara_guide.png" id="28_dhara"]
+
+[sub_resource type="RectangleShape2D" id="Rect_home_ground"]
+size = Vector2(1150, 120)
+
+[sub_resource type="RectangleShape2D" id="Rect_cliff_ledge"]
+size = Vector2(420, 80)
+
+[sub_resource type="RectangleShape2D" id="Rect_departure_cliff"]
+size = Vector2(680, 140)
+
+[sub_resource type="RectangleShape2D" id="Rect_hermitage_terrace"]
+size = Vector2(820, 120)
+
+[sub_resource type="CircleShape2D" id="Circle_lamp"]
+radius = 48.0
+
+[sub_resource type="RectangleShape2D" id="Rect_wall"]
+size = Vector2(60, 1200)
+
+[node name="WorldJourney" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1_world")
+
+[node name="ParallaxBG" type="ParallaxBackground" parent="."]
+
+[node name="DawnSkyLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.08, 0.04)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/DawnSkyLayer"]
+position = Vector2(688, 370)
+scale = Vector2(1, 1.26)
+texture = ExtResource("11_dawn_sky")
+
+[node name="OceanSkyLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.08, 0.04)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/OceanSkyLayer"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(688, 370)
+scale = Vector2(1, 1.26)
+texture = ExtResource("13_ocean_sky")
+
+[node name="OceanStormLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.1, 0.04)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/OceanStormLayer"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(688, 370)
+scale = Vector2(1, 1.26)
+texture = ExtResource("14_ocean_storm")
+
+[node name="GorgeSkyLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.08, 0.04)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/GorgeSkyLayer"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(688, 365)
+scale = Vector2(1, 1.22)
+texture = ExtResource("16_gorge_sky")
+
+[node name="DawnMidLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.28, 0.12)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/DawnMidLayer"]
+position = Vector2(688, 390)
+texture = ExtResource("12_dawn_mid")
+
+[node name="MountainLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.22, 0.08)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/MountainLayer"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(688, 365)
+texture = ExtResource("15_mountain")
+
+[node name="GorgeMidLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_scale = Vector2(0.26, 0.1)
+motion_mirroring = Vector2(1376, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBG/GorgeMidLayer"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(688, 375)
+scale = Vector2(1, 1.38)
+texture = ExtResource("17_gorge_mid")
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="HomeTerrace" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(460, 610)
+
+[node name="TerraceL" type="Sprite2D" parent="Terrain/HomeTerrace"]
+position = Vector2(-285, 10)
+scale = Vector2(1.16, 1.05)
+texture = ExtResource("26_cliff")
+
+[node name="TerraceR" type="Sprite2D" parent="Terrain/HomeTerrace"]
+position = Vector2(285, 10)
+scale = Vector2(1.16, 1.05)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/HomeTerrace"]
+shape = SubResource("Rect_home_ground")
+
+[node name="HomePavilion" type="Sprite2D" parent="Terrain/HomeTerrace"]
+position = Vector2(-130, -182)
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("18_pavilion")
+
+[node name="LampCliffLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(1280, 355)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/LampCliffLedge"]
+position = Vector2(0, 12)
+scale = Vector2(0.86, 0.86)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/LampCliffLedge"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="DepartureCliff" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(1940, 560)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/DepartureCliff"]
+position = Vector2(0, 16)
+scale = Vector2(1.36, 1.32)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/DepartureCliff"]
+shape = SubResource("Rect_departure_cliff")
+
+[node name="ValleySpire1" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(3150, 490)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/ValleySpire1"]
+position = Vector2(0, 18)
+scale = Vector2(0.86, 1.1)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/ValleySpire1"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="HermitageAlcove" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(4080, 580)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/HermitageAlcove"]
+position = Vector2(0, 12)
+scale = Vector2(0.72, 0.82)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/HermitageAlcove"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="HermitageTerrace" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(4640, 550)
+
+[node name="TerraceL" type="Sprite2D" parent="Terrain/HermitageTerrace"]
+position = Vector2(-200, 14)
+scale = Vector2(0.86, 1.15)
+texture = ExtResource("26_cliff")
+
+[node name="TerraceR" type="Sprite2D" parent="Terrain/HermitageTerrace"]
+position = Vector2(200, 14)
+scale = Vector2(0.86, 1.15)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/HermitageTerrace"]
+shape = SubResource("Rect_hermitage_terrace")
+
+[node name="HermitageShrine" type="Sprite2D" parent="Terrain/HermitageTerrace"]
+position = Vector2(115, -182)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("19_shrine")
+
+[node name="SmallIsland1" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(5620, 595)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/SmallIsland1"]
+position = Vector2(0, 12)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SmallIsland1"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="SmallIsland2" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(6040, 588)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/SmallIsland2"]
+position = Vector2(0, 12)
+scale = Vector2(0.64, 0.66)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SmallIsland2"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="SafeIsland" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(6810, 582)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/SafeIsland"]
+position = Vector2(0, 14)
+scale = Vector2(0.86, 0.84)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SafeIsland"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="RefugeLamp" type="Sprite2D" parent="Terrain/SafeIsland"]
+position = Vector2(112, -62)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("23_lamp")
+
+[node name="HighRockArch" type="Node2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(9360, 420)
+
+[node name="LeftPillar" type="Sprite2D" parent="Terrain/HighRockArch"]
+modulate = Color(0.82, 0.84, 0.86, 1)
+position = Vector2(-340, 165)
+scale = Vector2(0.76, 2.2)
+texture = ExtResource("26_cliff")
+
+[node name="RightPillar" type="Sprite2D" parent="Terrain/HighRockArch"]
+modulate = Color(0.82, 0.84, 0.86, 1)
+position = Vector2(340, 165)
+scale = Vector2(0.76, 2.2)
+texture = ExtResource("26_cliff")
+
+[node name="ArchBridge" type="Sprite2D" parent="Terrain/HighRockArch"]
+modulate = Color(0.86, 0.86, 0.88, 1)
+position = Vector2(0, -245)
+scale = Vector2(1.75, 0.52)
+texture = ExtResource("26_cliff")
+
+[node name="GorgeEntranceLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(10780, 575)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/GorgeEntranceLedge"]
+modulate = Color(0.96, 0.88, 0.78, 1)
+position = Vector2(0, 14)
+scale = Vector2(1.36, 1.25)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GorgeEntranceLedge"]
+shape = SubResource("Rect_departure_cliff")
+
+[node name="GorgeMidLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(11760, 485)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/GorgeMidLedge"]
+modulate = Color(0.94, 0.86, 0.76, 1)
+position = Vector2(0, 12)
+scale = Vector2(0.86, 0.95)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GorgeMidLedge"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="DharaLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(12380, 535)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/DharaLedge"]
+modulate = Color(0.94, 0.86, 0.76, 1)
+position = Vector2(0, 14)
+scale = Vector2(0.98, 1.05)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/DharaLedge"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="GuardianFloorLeft" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(13120, 610)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/GuardianFloorLeft"]
+modulate = Color(0.92, 0.84, 0.74, 1)
+position = Vector2(0, 16)
+scale = Vector2(1.36, 1.22)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GuardianFloorLeft"]
+shape = SubResource("Rect_departure_cliff")
+
+[node name="GuardianFloorRight" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(13820, 610)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/GuardianFloorRight"]
+modulate = Color(0.92, 0.84, 0.74, 1)
+position = Vector2(0, 16)
+scale = Vector2(1.36, 1.22)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/GuardianFloorRight"]
+shape = SubResource("Rect_departure_cliff")
+
+[node name="CollapsingLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(14560, 415)
+
+[node name="Terrace" type="Sprite2D" parent="Terrain/CollapsingLedge"]
+modulate = Color(0.95, 0.84, 0.72, 1)
+position = Vector2(0, 12)
+scale = Vector2(0.76, 0.88)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/CollapsingLedge"]
+shape = SubResource("Rect_cliff_ledge")
+
+[node name="SanctuaryVistaLedge" type="StaticBody2D" parent="Terrain" groups=["pf_entity"]]
+position = Vector2(15380, 505)
+
+[node name="TerraceL" type="Sprite2D" parent="Terrain/SanctuaryVistaLedge"]
+position = Vector2(-200, 14)
+scale = Vector2(0.9, 1.15)
+texture = ExtResource("26_cliff")
+
+[node name="TerraceR" type="Sprite2D" parent="Terrain/SanctuaryVistaLedge"]
+position = Vector2(200, 14)
+scale = Vector2(0.9, 1.15)
+texture = ExtResource("26_cliff")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/SanctuaryVistaLedge"]
+shape = SubResource("Rect_hermitage_terrace")
+
+[node name="SanctuaryShrine" type="Sprite2D" parent="Terrain/SanctuaryVistaLedge"]
+position = Vector2(140, -182)
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("19_shrine")
+
+[node name="Updrafts" type="Node2D" parent="."]
+
+[node name="DawnUpdraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(1010, 380)
+updraft_strength = 1080.0
+column_width = 140.0
+column_height = 420.0
+tint_color = Color(1, 0.94, 0.76, 0.35)
+
+[node name="ValleyUpdraft1" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(2680, 380)
+updraft_strength = 1220.0
+column_width = 150.0
+column_height = 460.0
+tint_color = Color(0.96, 0.94, 0.78, 0.35)
+
+[node name="ValleyUpdraft2" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(3680, 380)
+updraft_strength = 1220.0
+column_width = 150.0
+column_height = 460.0
+tint_color = Color(0.96, 0.94, 0.78, 0.35)
+
+[node name="HermitageCliffUpdraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(4295, 380)
+updraft_strength = 1380.0
+column_width = 165.0
+column_height = 480.0
+tint_color = Color(0.76, 0.94, 1, 0.44)
+
+[node name="ShoalDraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(5775, 416)
+column_width = 210.0
+column_height = 360.0
+updraft_strength = 440.0
+horizontal_drift = 165.0
+active = false
+tint_color = Color(0.82, 0.97, 1, 0.37)
+
+[node name="RefugeDraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(6560, 471)
+column_width = 148.0
+column_height = 240.0
+updraft_strength = 460.0
+horizontal_drift = 130.0
+active = false
+tint_color = Color(0.82, 0.97, 1, 0.37)
+
+[node name="ArchDraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(9300, 400)
+column_width = 225.0
+column_height = 342.0
+updraft_strength = 630.0
+horizontal_drift = 240.0
+active = false
+tint_color = Color(0.91, 0.96, 0.82, 0.39)
+
+[node name="ColossusUpdraftLeft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(6920, 360)
+updraft_strength = 1420.0
+column_width = 165.0
+column_height = 520.0
+active = false
+tint_color = Color(0.68, 0.96, 1, 0.48)
+
+[node name="ColossusUpdraftRight" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(7960, 360)
+updraft_strength = 1420.0
+column_width = 165.0
+column_height = 520.0
+active = false
+tint_color = Color(0.68, 0.96, 1, 0.48)
+
+[node name="GorgeUpdraft1" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(11060, 360)
+updraft_strength = 1360.0
+column_width = 155.0
+column_height = 480.0
+tint_color = Color(0.72, 0.94, 1, 0.45)
+
+[node name="GorgeUpdraft2" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(12920, 340)
+updraft_strength = 1440.0
+column_width = 160.0
+column_height = 520.0
+tint_color = Color(1, 0.86, 0.52, 0.42)
+
+[node name="GuardianDustUpdraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(13520, 355)
+updraft_strength = 1580.0
+column_width = 210.0
+column_height = 540.0
+active = false
+tint_color = Color(1, 0.82, 0.42, 0.52)
+
+[node name="SanctuaryUpdraft" parent="Updrafts" instance=ExtResource("6_updraft")]
+position = Vector2(14900, 380)
+updraft_strength = 1420.0
+column_width = 185.0
+column_height = 520.0
+tint_color = Color(1, 0.92, 0.64, 0.45)
+
+[node name="StoryActors" type="Node2D" parent="."]
+z_index = 2
+
+[node name="Vinata" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(560, 495)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("20_vinata")
+
+[node name="VinataChains" type="Line2D" parent="StoryActors"]
+visible = false
+points = PackedVector2Array(535, 515, 560, 505, 588, 518, 630, 535)
+width = 5.0
+default_color = Color(0.92, 0.78, 0.25, 0.95)
+
+[node name="Kadru" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(760, 468)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("21_kadru")
+
+[node name="Sage" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(4610, 434)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("22_sage")
+
+[node name="SacredLamp" type="Area2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(540, 510)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="StoryActors/SacredLamp"]
+scale = Vector2(0.28, 0.28)
+texture = ExtResource("23_lamp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryActors/SacredLamp"]
+shape = SubResource("Circle_lamp")
+
+[node name="LanternBasket" type="Area2D" parent="StoryActors" groups=["pf_entity"]]
+visible = false
+position = Vector2(4550, 465)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="StoryActors/LanternBasket"]
+modulate = Color(1, 0.86, 0.55, 1)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("23_lamp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StoryActors/LanternBasket"]
+shape = SubResource("Circle_lamp")
+
+[node name="AmritaVision" type="Sprite2D" parent="StoryActors"]
+position = Vector2(740, 210)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("24_amrita")
+
+[node name="Vessel" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(6420, 576)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("25_vessel")
+
+[node name="Sailor" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(6418, 552)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("27_sailor")
+
+[node name="Dhara" type="Sprite2D" parent="StoryActors" groups=["pf_entity"]]
+position = Vector2(12410, 424)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("28_dhara")
+
+[node name="OceanColossus" parent="." instance=ExtResource("7_colossus")]
+position = Vector2(7420, 515)
+
+[node name="StoneGuardian" parent="." instance=ExtResource("9_guardian")]
+position = Vector2(13920, 420)
+
+[node name="Barriers" type="Node2D" parent="."]
+
+[node name="CrackedBarrier1" parent="Barriers" instance=ExtResource("10_barrier")]
+position = Vector2(11380, 420)
+
+[node name="MistGates" type="Node2D" parent="."]
+
+[node name="StormMistGate1" parent="MistGates" instance=ExtResource("8_mist")]
+position = Vector2(9100, 355)
+
+[node name="StormMistGate2" parent="MistGates" instance=ExtResource("8_mist")]
+position = Vector2(9610, 168)
+
+[node name="WaterSurfaceFX" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("2_water")
+
+[node name="AtmosphereFX" type="Node2D" parent="."]
+z_index = 6
+script = ExtResource("3_atmo")
+
+[node name="Garuda" parent="." instance=ExtResource("4_garuda")]
+z_index = 3
+position = Vector2(290, 500)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(120, -45)
+process_callback = 0
+limit_left = -80
+limit_top = -320
+limit_right = 15950
+limit_bottom = 720
+position_smoothing_enabled = true
+position_smoothing_speed = 5.5
+
+[node name="WorldBounds" type="Node2D" parent="."]
+
+[node name="WestWall" type="StaticBody2D" parent="WorldBounds"]
+position = Vector2(-40, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/WestWall"]
+shape = SubResource("Rect_wall")
+
+[node name="ColossusWestWall" type="StaticBody2D" parent="WorldBounds"]
+position = Vector2(6760, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/ColossusWestWall"]
+shape = SubResource("Rect_wall")
+disabled = true
+
+[node name="ColossusEastWall" type="StaticBody2D" parent="WorldBounds"]
+position = Vector2(8520, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/ColossusEastWall"]
+shape = SubResource("Rect_wall")
+disabled = true
+
+[node name="GuardianWestWall" type="StaticBody2D" parent="WorldBounds"]
+position = Vector2(12680, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/GuardianWestWall"]
+shape = SubResource("Rect_wall")
+disabled = true
+
+[node name="GuardianEastWall" type="StaticBody2D" parent="WorldBounds"]
+position = Vector2(14795, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBounds/GuardianEastWall"]
+shape = SubResource("Rect_wall")
+disabled = true
+
+[node name="ColorGradeLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="BiomeTint" type="ColorRect" parent="ColorGradeLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.86, 0.56, 0.05)
+
+[node name="GameHUD" parent="." instance=ExtResource("5_hud")]

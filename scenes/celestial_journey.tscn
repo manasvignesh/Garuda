@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/celestial_journey.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/garuda.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3"]
+
+[node name="CelestialJourney" type="Node2D" groups=["pf_scene"]]
+script = ExtResource("1")
+
+[node name="Garuda" parent="." instance=ExtResource("2")]
+position = Vector2(150, 467)
+z_index = 4
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 294)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+
+[node name="HUD" parent="." instance=ExtResource("3")]

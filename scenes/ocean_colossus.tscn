@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ocean_colossus.gd" id="1_colossus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/colossus_head.png" id="2_head"]
+[ext_resource type="Texture2D" path="res://assets/sprites/colossus_tail.png" id="3_tail"]
+
+[node name="OceanColossus" type="Node2D" groups=["pf_entity"]]
+script = ExtResource("1_colossus")
+
+[node name="TailRoot" type="Node2D" parent="."]
+position = Vector2(-330, 7)
+
+[node name="TailSprite" type="Sprite2D" parent="TailRoot"]
+scale = Vector2(0.88, 0.88)
+texture = ExtResource("3_tail")
+
+[node name="HeadRoot" type="Node2D" parent="."]
+position = Vector2(150, -169)
+scale = Vector2(1.17, 1.17)
+
+[node name="HeadSprite" type="Sprite2D" parent="HeadRoot"]
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2_head")
+
+[node name="CrownWeakpoint" type="Marker2D" parent="HeadRoot"]
+position = Vector2(-16, -142)
+
+[node name="ArmorBody" type="Marker2D" parent="HeadRoot"]
+position = Vector2(28, 35)

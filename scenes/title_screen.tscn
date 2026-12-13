@@ -1,0 +1,106 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/bg_title_garuda.png" id="2_cover"]
+
+[sub_resource type="Gradient" id="LeftShade"]
+offsets = PackedFloat32Array(0, 0.35, 0.69, 1)
+colors = PackedColorArray(0.032, 0.026, 0.065, 0.94, 0.04, 0.028, 0.066, 0.69, 0.06, 0.04, 0.08, 0.13, 0.06, 0.04, 0.08, 0)
+
+[sub_resource type="GradientTexture2D" id="ShadeTexture"]
+gradient = SubResource("LeftShade")
+fill_to = Vector2(1, 0)
+
+[node name="TitleScreen" type="Control" groups=["pf_scene"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Cover" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cover")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AtmosphereDraw" type="Node2D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Scrim" type="TextureRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("ShadeTexture")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Margin" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 74
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 54
+theme_override_constants/margin_bottom = 26
+
+[node name="CenterBox" type="VBoxContainer" parent="UI/Margin"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 10
+custom_minimum_size = Vector2(380, 0)
+
+[node name="TitleLabel" type="Label" parent="UI/Margin/CenterBox"]
+layout_mode = 2
+text = "GARUDA"
+
+[node name="SubtitleLabel" type="Label" parent="UI/Margin/CenterBox"]
+layout_mode = 2
+text = "THE WINGS OF FREEDOM"
+
+[node name="Spacer1" type="Control" parent="UI/Margin/CenterBox"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="ContinueBtn" type="Button" parent="UI/Margin/CenterBox"]
+visible = false
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+alignment = 0
+text = "Continue"
+
+[node name="BeginBtn" type="Button" parent="UI/Margin/CenterBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+alignment = 0
+text = "Begin Journey"
+
+[node name="ChapterSelect" type="MenuButton" parent="UI/Margin/CenterBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+alignment = 0
+focus_mode = 2
+text = "Chapter Select"
+flat = false
+
+[node name="ReplaceCheckpoint" type="ConfirmationDialog" parent="UI"]
+title = "Start from another chapter?"
+initial_position = 2
+ok_button_text = "Start chapter"
+cancel_button_text = "Keep my checkpoint"

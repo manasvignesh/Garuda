@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/wind_updraft.gd" id="1_updraft"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_updraft"]
+size = Vector2(130, 440)
+
+[node name="WindUpdraft" type="Area2D" groups=["pf_entity"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_updraft")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_updraft")
